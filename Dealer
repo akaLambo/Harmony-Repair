@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Vehículos - Harmony Repair</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background-color: #1a1a1a; color: #fff; }
+    header { background-color: #000; padding: 1.5rem 2rem; border-bottom: 3px solid #d4af37; }
+    .logo { font-size: 2rem; font-weight: bold; color: #d4af37; text-transform: uppercase; letter-spacing: 2px; }
+    .tagline { color: #888; font-size: 0.9rem; margin-top: 0.3rem; }
+    .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://dunb17ur4ymx4.cloudfront.net/wysiwyg/1031918/3dbb808627c56e7dd2e99f5a95aeec7ebd71eec5.jpg'); background-size: cover; background-position: center; height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: 4px solid #d4af37; }
+    .hero-content h1 { font-size: 3.5rem; text-transform: uppercase; letter-spacing: 3px; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); margin-bottom: 1rem; }
+    .hero-content p { font-size: 1.3rem; color: #ddd; }
+    .catalogo-header { text-align: center; padding: 3rem 2rem 2rem; background-color: #0d0d0d; }
+    .catalogo-header h2 { font-size: 2.5rem; color: #d4af37; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 2px; }
+    .catalogo-header p { color: #aaa; font-size: 1.1rem; }
+    .catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; padding: 3rem 2rem; max-width: 1400px; margin: 0 auto; background-color: #0d0d0d; }
+    .vehiculo { background-color: #1f1f1f; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s; border: 2px solid transparent; position: relative; }
+    .vehiculo:hover { transform: translateY(-8px); box-shadow: 0 8px 25px rgba(212,175,55,0.3); border-color: #d4af37; }
+    .estado-badge { position: absolute; top: 15px; right: 15px; padding: 0.6rem 1.2rem; border-radius: 25px; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+    .estado-venta { background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff; }
+    .estado-reservado { background: linear-gradient(135deg, #ff9800, #f57c00); color: #fff; }
+    .estado-vendido { background: linear-gradient(135deg, #f44336, #c62828); color: #fff; }
+    .vehiculo-img-container { position: relative; overflow: hidden; height: 250px; }
+    .galeria-imagenes { display: flex; transition: transform 0.5s ease; height: 100%; }
+    .vehiculo-img { min-width: 100%; height: 250px; object-fit: cover; border-bottom: 3px solid #d4af37; }
+    .galeria-controles { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+    .galeria-dot { width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s; border: 2px solid rgba(212,175,55,0.3); }
+    .galeria-dot.active { background-color: #d4af37; transform: scale(1.3); border-color: #d4af37; }
+    .galeria-dot:hover { background-color: #d4af37; }
+    .galeria-flecha { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(0,0,0,0.6); color: #d4af37; border: none; font-size: 1.5rem; padding: 0.8rem 1rem; cursor: pointer; z-index: 5; transition: all 0.3s; border-radius: 5px; }
+    .galeria-flecha:hover { background-color: rgba(212,175,55,0.9); color: #000; }
+    .galeria-flecha.prev { left: 10px; }
+    .galeria-flecha.next { right: 10px; }
+    .vehiculo.vendido .vehiculo-img { filter: grayscale(70%) brightness(0.6); }
+    .vehiculo.vendido { opacity: 0.85; }
+    .vehiculo-info { padding: 1.5rem; }
+    .vehiculo-titulo { font-size: 1.5rem; color: #d4af37; margin-bottom: 0.8rem; font-weight: bold; }
+    .vehiculo-desc { color: #bbb; line-height: 1.6; margin-bottom: 1rem; font-size: 0.95rem; }
+    .vehiculo-detalles { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .detalle-tag { background-color: #2a2a2a; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.85rem; color: #d4af37; border: 1px solid #3a3a3a; }
+    .vehiculo-precio { font-size: 2rem; color: #4CAF50; font-weight: bold; margin-bottom: 1rem; }
+    .btn-contacto { width: 100%; border: none; padding: 1rem; font-size: 1.1rem; font-weight: bold; border-radius: 5px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; }
+    .btn-venta { background: linear-gradient(135deg, #d4af37, #c99a2e); color: #000; }
+    .btn-venta:hover { background: linear-gradient(135deg, #e5c040, #d4af37); box-shadow: 0 4px 15px rgba(212,175,55,0.4); }
+    .btn-reservado { background: linear-gradient(135deg, #ff9800, #f57c00); color: #fff; }
+    .btn-reservado:hover { background: linear-gradient(135deg, #ffa726, #ff9800); box-shadow: 0 4px 15px rgba(255,152,0,0.4); }
+    .btn-vendido { background: linear-gradient(135deg, #666, #555); color: #aaa; cursor: not-allowed; }
+    footer { background-color: #000; text-align: center; padding: 2rem; border-top: 3px solid #d4af37; }
+    .footer-content p { color: #888; margin-bottom: 0.5rem; }
+    .footer-content strong { color: #d4af37; }
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2rem; }
+      .catalogo { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 1rem; }
+      .galeria-flecha { padding: 0.5rem 0.7rem; font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">HARMONY REPAIR</div>
+    <div class="tagline">Taller de Personalización y Reparación Estética - Route 68</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>CATÁLOGO DE VEHÍCULOS</h1>
+      <p>Personalizaciones únicas y trabajos de calidad premium</p>
+    </div>
+  </section>
+
+  <section class="catalogo-header">
+    <h2>🏍️ VEHÍCULOS DISPONIBLES 🚗</h2>
+    <p>Trabajos realizados en nuestro taller - Listos para entrega</p>
+  </section>
+
+  <section class="catalogo">
+    
+    <div class="vehiculo">
+      <span class="estado-badge estado-venta">✓ EN VENTA</span>
+      <div class="vehiculo-img-container">
+        <button class="galeria-flecha prev" onclick="cambiarImagen(this, -1)">‹</button>
+        <button class="galeria-flecha next" onclick="cambiarImagen(this, 1)">›</button>
+        <div class="galeria-imagenes">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" class="vehiculo-img">
+          <img src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=800&q=80" class="vehiculo-img">
+          <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80" class="vehiculo-img">
+        </div>
+        <div class="galeria-controles">
+          <span class="galeria-dot active" onclick="irAImagen(this, 0)"></span>
+          <span class="galeria-dot" onclick="irAImagen(this, 1)"></span>
+          <span class="galeria-dot" onclick="irAImagen(this, 2)"></span>
+        </div>
+      </div>
+      <div class="vehiculo-info">
+        <h3 class="vehiculo-titulo">DOMINATOR GTX CUSTOM</h3>
+        <p class="vehiculo-desc">Muscle car personalizado con pintura negro perlado y detalles en rojo. Suspensión rebajada, escape deportivo, llantas 20", LED interior y asientos Recaro.</p>
+        <div class="vehiculo-detalles">
+          <span class="detalle-tag">🎨 Pintura Custom</span>
+          <span class="detalle-tag">🔧 Escape Deportivo</span>
+          <span class="detalle-tag">💡 LED Interior</span>
+        </div>
+        <div class="vehiculo-precio">45.000€</div>
+        <button class="btn-contacto btn-venta">💬 Contactar por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="vehiculo">
+      <span class="estado-badge estado-reservado">⏳ RESERVADO</span>
+      <div class="vehiculo-img-container">
+        <button class="galeria-flecha prev" onclick="cambiarImagen(this, -1)">‹</button>
+        <button class="galeria-flecha next" onclick="cambiarImagen(this, 1)">›</button>
+        <div class="galeria-imagenes">
+          <img src="https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=800&q=80" class="vehiculo-img">
+          <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80" class="vehiculo-img">
+        </div>
+        <div class="galeria-controles">
+          <span class="galeria-dot active" onclick="irAImagen(this, 0)"></span>
+          <span class="galeria-dot" onclick="irAImagen(this, 1)"></span>
+        </div>
+      </div>
+      <div class="vehiculo-info">
+        <h3 class="vehiculo-titulo">HAKUCHOU DRAG CUSTOM</h3>
+        <p class="vehiculo-desc">Moto deportiva con vinilo black & red pearl. Asientos personalizados, llantas cromadas, neón RGB y escape Akrapovic titanio.</p>
+        <div class="vehiculo-detalles">
+          <span class="detalle-tag">🎨 Vinilo Custom</span>
+          <span class="detalle-tag">💡 Neón RGB</span>
+          <span class="detalle-tag">🏁 Escape Titanio</span>
+        </div>
+        <div class="vehiculo-precio">18.500€</div>
+        <button class="btn-contacto btn-reservado">📋 Consultar Disponibilidad</button>
+      </div>
+    </div>
+
+    <div class="vehiculo vendido">
+      <span class="estado-badge estado-vendido">✖ VENDIDO</span>
+      <div class="vehiculo-img-container">
+        <div class="galeria-imagenes">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" class="vehiculo-img">
+        </div>
+      </div>
+      <div class="vehiculo-info">
+        <h3 class="vehiculo-titulo">ELEGY RETRO CUSTOM</h3>
+        <p class="vehiculo-desc">Coupé deportivo con kit aerodinámico completo. Pintura azul eléctrico metalizado, interior cuero negro/azul y suspensión sport.</p>
+        <div class="vehiculo-detalles">
+          <span class="detalle-tag">🎨 Azul Eléctrico</span>
+          <span class="detalle-tag">🏁 Kit Aero</span>
+        </div>
+        <div class="vehiculo-precio">38.000€</div>
+        <button class="btn-contacto btn-vendido">✖ VENDIDO</button>
+      </div>
